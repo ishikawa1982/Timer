@@ -10,14 +10,77 @@
 import { Timer, STATE, formatClock } from './assets/js/timer.js';
 import { AudioEngine } from './assets/js/audio.js';
 import { Scene } from './assets/js/scene.js';
-import { createElfPrincess, createDwarfKing } from './assets/js/characters.js';
+import { createFairyPrincess, createDwarfKing } from './assets/js/characters.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 
-/** Scale characters to fit the stage and centre them on their feet. */
-const CHAR_SCALE = 0.62;
+/** Scale characters to fit the star-chamber and centre them on their feet. */
+const CHAR_SCALE = 0.46;
 const FEET_X = 60;
 const FEET_Y = 211;
+
+/** Create an SVG element with attributes. */
+function svg(name, attrs = {}) {
+  const node = document.createElementNS(SVGNS, name);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+
+/**
+ * Populate the star chamber decor and the dial's roman-numeral ring.
+ * Kept in JS so the markup stays readable and the layout math lives in one
+ * place. Mirrors the antique clock's starry sky, golden sunburst, and full
+ * numeral ring.
+ */
+function buildDecor() {
+  // Starfield within the arched chamber.
+  const stars = document.getElementById('starfield');
+  const rng = (a, b) => a + Math.random() * (b - a);
+  for (let i = 0; i < 46; i++) {
+    const x = rng(112, 448);
+    const y = rng(100, 300);
+    const r = rng(0.5, 1.6);
+    const gold = Math.random() < 0.25;
+    stars.appendChild(svg('circle', {
+      cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(1),
+      fill: gold ? '#f0cf6a' : '#eaf0ff',
+      opacity: rng(0.4, 0.95).toFixed(2),
+    }));
+  }
+
+  // Golden sunburst radiating from behind the sun-disc.
+  const burst = document.getElementById('sunburst');
+  const cx = 280, cy = 182;
+  for (let i = 0; i < 32; i++) {
+    const a = (i / 32) * Math.PI * 2;
+    const inner = 46;
+    const outer = inner + (i % 2 === 0 ? 46 : 30);
+    const w = 0.05;
+    const x1 = cx + Math.cos(a - w) * inner, y1 = cy + Math.sin(a - w) * inner;
+    const x2 = cx + Math.cos(a + w) * inner, y2 = cy + Math.sin(a + w) * inner;
+    const xo = cx + Math.cos(a) * outer, yo = cy + Math.sin(a) * outer;
+    const ray = svg('path', {
+      d: `M${x1.toFixed(1)} ${y1.toFixed(1)} L${xo.toFixed(1)} ${yo.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} Z`,
+      fill: '#e7c15a',
+      opacity: (i % 2 === 0 ? 0.5 : 0.3).toFixed(2),
+    });
+    burst.appendChild(ray);
+  }
+
+  // Full roman-numeral ring on the dial.
+  const roman = document.getElementById('roman');
+  const numerals = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+  const dcx = 280, dcy = 484, rr = 78;
+  numerals.forEach((n, i) => {
+    const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+    const t = svg('text', {
+      x: (dcx + Math.cos(a) * rr).toFixed(1),
+      y: (dcy + Math.sin(a) * rr + 5).toFixed(1),
+    });
+    t.textContent = n;
+    roman.appendChild(t);
+  });
+}
 
 /** Wrap a character so the slot's (0,0) sits at the figure's feet-centre. */
 function mountCharacter(slot, characterNode) {
@@ -30,8 +93,9 @@ function mountCharacter(slot, characterNode) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // ── Mount characters ──────────────────────────────────────────────────
-  mountCharacter(document.getElementById('char-left-slot'), createElfPrincess('elf'));
+  // ── Build decor + mount characters ────────────────────────────────────
+  buildDecor();
+  mountCharacter(document.getElementById('char-left-slot'), createFairyPrincess('elf'));
   mountCharacter(document.getElementById('char-right-slot'), createDwarfKing('dwarf'));
 
   // ── Core objects ──────────────────────────────────────────────────────

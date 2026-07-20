@@ -16,14 +16,15 @@ const gsap = window.gsap;
 
 /** Stage geometry constants — tune the whole choreography from here. */
 const GEO = {
-  groundY: 452,
-  elfHomeX: 200, // behind the left door (door centre)
-  dwarfHomeX: 400, // behind the right door
-  elfNearX: 240, // near edge of the chasm, still on the left platform
-  dwarfNearX: 360, // near edge of the chasm, right platform
-  elfMeetX: 272, // on the bridge, just left of centre
-  dwarfMeetX: 328, // on the bridge, just right of centre
-  hiddenY: 452,
+  centerX: 280,
+  groundY: 300, // stage floor inside the arched chamber
+  elfHomeX: 214, // behind the left door
+  dwarfHomeX: 346, // behind the right door
+  elfNearX: 250, // near edge of the chasm, still on the left platform
+  dwarfNearX: 310, // near edge of the chasm, right platform
+  elfMeetX: 266, // on the bridge, just left of centre
+  dwarfMeetX: 294, // on the bridge, just right of centre
+  hiddenY: 300,
 };
 
 export class Scene {
@@ -60,12 +61,15 @@ export class Scene {
     this._pendulum = null;
     /** @type {number|null} idle-vignette timeout handle */
     this._idleTimer = null;
+    /** @type {gsap.core.Tween|null} continuous wing flutter */
+    this._flutter = null;
     this.rewind();
   }
 
   /** Put every moving part back to the sleeping, doors-closed state. */
   rewind() {
     this.stopIdleLoop();
+    this._stopFlutter();
     this._killGearSpin();
     this._stopPendulum();
     // Doors are hinged at their outer edge; a scaleX foreshorten reads as the
@@ -165,6 +169,7 @@ export class Scene {
     // ④ 登場 — both walk in and notice each other, a little shy.
     tl.to(this.el.elfSlot, { opacity: 1, duration: 0.3 }, '>-0.2');
     tl.to(this.el.dwarfSlot, { opacity: 1, duration: 0.3 }, '<');
+    tl.add(() => this._startFlutter(), '<');
     tl.add(this._walk(this.el.elfSlot, GEO.elfHomeX, GEO.elfNearX, 1.4), '<');
     tl.add(this._walk(this.el.dwarfSlot, GEO.dwarfHomeX, GEO.dwarfNearX, 1.4), '<');
     tl.add(() => this._blush(this.el.elfSlot), '>-0.2');
@@ -241,6 +246,7 @@ export class Scene {
     const A = this.audio;
     const tl = gsap.timeline({
       onComplete: () => {
+        this._stopFlutter();
         this._killGearSpin();
         this._stopPendulum();
         A.stopGear();
@@ -382,13 +388,13 @@ export class Scene {
     for (let i = 0; i < 14; i++) {
       const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
       const color = colors[Math.floor(Math.random() * colors.length)];
-      this._spawnParticle(300 + (Math.random() - 0.5) * 90, GEO.groundY - 70, glyph, color, true);
+      this._spawnParticle(GEO.centerX + (Math.random() - 0.5) * 90, GEO.groundY - 70, glyph, color, true);
     }
   }
 
   /** A single drifting glyph (used by idle vignettes). */
   _floatParticle(color = '#ff9ab5', glyph = '♥') {
-    this._spawnParticle(300 + (Math.random() - 0.5) * 60, GEO.groundY - 60, glyph, color, false);
+    this._spawnParticle(GEO.centerX + (Math.random() - 0.5) * 60, GEO.groundY - 60, glyph, color, false);
   }
 
   _spawnParticle(x, y, glyph, color, burst) {
@@ -456,5 +462,22 @@ export class Scene {
   _stopPendulum() {
     if (this._pendulum) { this._pendulum.kill(); this._pendulum = null; }
     if (this.el.pendulum) gsap.to(this.el.pendulum, { rotation: 0, duration: 0.6, ease: 'sine.out' });
+  }
+
+  /** Gentle, continuous flutter of the fairy's dragonfly wings. */
+  _startFlutter() {
+    this._stopFlutter();
+    const wings = this.el.elfSlot?.querySelector('[data-part="wings"]');
+    if (!wings) return;
+    this._flutter = gsap.to(wings, {
+      scaleX: 0.84, duration: 0.85, ease: 'sine.inOut',
+      yoyo: true, repeat: -1, transformOrigin: '50% 60%',
+    });
+  }
+
+  _stopFlutter() {
+    if (this._flutter) { this._flutter.kill(); this._flutter = null; }
+    const wings = this.el.elfSlot?.querySelector('[data-part="wings"]');
+    if (wings) gsap.set(wings, { scaleX: 1 });
   }
 }
