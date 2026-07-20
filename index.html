@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="時間になると、離れ離れの二人が会える。アンティークのからくり振り子時計タイマー。" />
+  <meta name="description" content="時間になると、離れ離れの二人が見つめ合う。アンティークのからくり振り子時計タイマー。" />
   <meta name="theme-color" content="#2a130c" />
   <title>Clockwork Reunion Timer</title>
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -20,46 +20,46 @@
   <main class="app">
     <header class="app__header">
       <h1 class="app__title">Clockwork Reunion Timer</h1>
-      <p class="app__tagline">時間になると、離れ離れの二人が会える。</p>
+      <p class="app__tagline">時が来ると、離れ離れの二人が見つめ合う。</p>
     </header>
 
-    <!-- ── The antique clock tower ─────────────────────────────────── -->
+    <!-- ── The antique karakuri clock ──────────────────────────────── -->
     <section class="stage" id="stage-root" aria-label="からくり振り子時計">
       <div class="stage__vignette" aria-hidden="true"></div>
-      <svg class="clock" viewBox="0 0 560 820" role="img"
+      <svg class="clock" viewBox="0 0 520 840" role="img"
            aria-labelledby="clock-title clock-desc" preserveAspectRatio="xMidYMid meet">
         <title id="clock-title">アンティークのからくり振り子時計</title>
-        <desc id="clock-desc">深い青の星空のアーチの中で、妖精の姫と小人の王が橋の上で再会します。</desc>
+        <desc id="clock-desc">上部の星空に妖精の姫、文字盤の下の丸窓に小人の王。時が来ると二人は離れたまま見つめ合います。</desc>
 
         <defs>
-          <linearGradient id="wood-case" x1="0" y1="0" x2="0.3" y2="1">
-            <stop offset="0" stop-color="#7e3a22" />
+          <linearGradient id="wood-case" x1="0" y1="0" x2="0.35" y2="1">
+            <stop offset="0" stop-color="#803c23" />
             <stop offset="0.5" stop-color="#5a2413" />
-            <stop offset="1" stop-color="#3a150b" />
+            <stop offset="1" stop-color="#38150b" />
           </linearGradient>
           <linearGradient id="wood-panel" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#5e2614" />
             <stop offset="1" stop-color="#33130a" />
           </linearGradient>
           <linearGradient id="wood-hi" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#3a150b" />
-            <stop offset="0.5" stop-color="#8f4526" />
-            <stop offset="1" stop-color="#3a150b" />
+            <stop offset="0" stop-color="#38150b" />
+            <stop offset="0.5" stop-color="#94492a" />
+            <stop offset="1" stop-color="#38150b" />
           </linearGradient>
-          <radialGradient id="night-sky" cx="0.5" cy="0.32" r="0.85">
-            <stop offset="0" stop-color="#3a5aa6" />
-            <stop offset="0.55" stop-color="#233a80" />
-            <stop offset="1" stop-color="#111c46" />
+          <radialGradient id="night-sky" cx="0.5" cy="0.28" r="0.9">
+            <stop offset="0" stop-color="#3c5cab" />
+            <stop offset="0.55" stop-color="#243c84" />
+            <stop offset="1" stop-color="#0f1a44" />
           </radialGradient>
           <radialGradient id="sun-disc" cx="0.4" cy="0.38" r="0.75">
-            <stop offset="0" stop-color="#f6d98a" />
+            <stop offset="0" stop-color="#f8dc8e" />
             <stop offset="0.6" stop-color="#c8912f" />
-            <stop offset="1" stop-color="#8a5f1e" />
+            <stop offset="1" stop-color="#875c1c" />
           </radialGradient>
-          <radialGradient id="dial-face" cx="0.42" cy="0.4" r="0.75">
-            <stop offset="0" stop-color="#fbf1d8" />
-            <stop offset="0.75" stop-color="#ecd9b0" />
-            <stop offset="1" stop-color="#d3ba86" />
+          <radialGradient id="dial-face" cx="0.42" cy="0.4" r="0.78">
+            <stop offset="0" stop-color="#fcf2da" />
+            <stop offset="0.75" stop-color="#eed9b0" />
+            <stop offset="1" stop-color="#d2b884" />
           </radialGradient>
           <radialGradient id="warm-glow" cx="0.5" cy="0.5" r="0.5">
             <stop offset="0" stop-color="#ffe0a0" stop-opacity="0.95" />
@@ -72,149 +72,115 @@
             <stop offset="1" stop-color="#9a6f1f" />
           </radialGradient>
           <linearGradient id="glass-sheen" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffffff" stop-opacity="0.42" />
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.38" />
             <stop offset="0.4" stop-color="#ffffff" stop-opacity="0.04" />
             <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
           </linearGradient>
           <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%">
             <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#160805" flood-opacity="0.5" />
           </filter>
-          <!-- Reusable brass gear -->
           <g id="gear-shape">
-            <circle r="26" fill="url(#brass)" stroke="#7a5a1a" stroke-width="1.2" />
-            <circle r="8" fill="#3a2a0e" />
+            <circle r="24" fill="url(#brass)" stroke="#7a5a1a" stroke-width="1.2" />
+            <circle r="7" fill="#3a2a0e" />
             <g fill="url(#brass)" stroke="#7a5a1a" stroke-width="0.8">
-              <rect x="-3.5" y="-33" width="7" height="10" rx="2" />
-              <rect x="-3.5" y="23" width="7" height="10" rx="2" />
-              <rect x="-33" y="-3.5" width="10" height="7" rx="2" />
-              <rect x="23" y="-3.5" width="10" height="7" rx="2" />
-              <rect x="-3.5" y="-33" width="7" height="10" rx="2" transform="rotate(45)" />
-              <rect x="-3.5" y="23" width="7" height="10" rx="2" transform="rotate(45)" />
-              <rect x="-33" y="-3.5" width="10" height="7" rx="2" transform="rotate(45)" />
-              <rect x="23" y="-3.5" width="10" height="7" rx="2" transform="rotate(45)" />
+              <rect x="-3" y="-30" width="6" height="9" rx="2" />
+              <rect x="-3" y="21" width="6" height="9" rx="2" />
+              <rect x="-30" y="-3" width="9" height="6" rx="2" />
+              <rect x="21" y="-3" width="9" height="6" rx="2" />
+              <rect x="-3" y="-30" width="6" height="9" rx="2" transform="rotate(45)" />
+              <rect x="-3" y="21" width="6" height="9" rx="2" transform="rotate(45)" />
+              <rect x="-30" y="-3" width="9" height="6" rx="2" transform="rotate(45)" />
+              <rect x="21" y="-3" width="9" height="6" rx="2" transform="rotate(45)" />
             </g>
           </g>
-          <!-- Arched window mask for the star chamber -->
           <clipPath id="arch-clip">
-            <path d="M118 316 L118 196 Q118 100 280 96 Q442 100 442 196 L442 316 Z" />
+            <path d="M84 312 L84 176 Q84 60 260 56 Q436 60 436 176 L436 312 Z" />
           </clipPath>
+          <clipPath id="king-clip"><circle cx="260" cy="636" r="45" /></clipPath>
         </defs>
 
-        <!-- The whole clock wobbles gently like an old wooden toy -->
         <g id="clock-whole" filter="url(#soft-shadow)">
 
           <!-- ── Case ── -->
-          <path d="M56 210 Q56 70 120 44 Q160 12 280 10 Q400 12 440 44 Q504 70 504 210 L504 792 Q504 806 490 806 L70 806 Q56 806 56 792 Z"
-                fill="url(#wood-case)" stroke="#210c05" stroke-width="6" />
+          <path d="M40 210 Q40 66 108 40 Q150 8 260 6 Q370 8 412 40 Q480 66 480 210 L480 812 Q480 826 466 826 L54 826 Q40 826 40 812 Z"
+                fill="url(#wood-case)" stroke="#200b05" stroke-width="6" />
           <!-- Carved crest -->
-          <path d="M210 44 Q280 -2 350 44 Q315 30 280 30 Q245 30 210 44 Z" fill="url(#wood-panel)" stroke="#210c05" stroke-width="3" />
-          <circle cx="280" cy="34" r="8" fill="url(#brass)" stroke="#7a5a1a" stroke-width="1.5" />
-          <!-- Side columns -->
-          <rect x="70" y="120" width="14" height="670" rx="7" fill="url(#wood-hi)" opacity="0.7" />
-          <rect x="476" y="120" width="14" height="670" rx="7" fill="url(#wood-hi)" opacity="0.7" />
+          <path d="M190 40 Q260 -4 330 40 Q296 26 260 26 Q224 26 190 40 Z" fill="url(#wood-panel)" stroke="#200b05" stroke-width="3" />
+          <circle cx="260" cy="30" r="8" fill="url(#brass)" stroke="#7a5a1a" stroke-width="1.5" />
+          <rect x="54" y="120" width="13" height="690" rx="6" fill="url(#wood-hi)" opacity="0.7" />
+          <rect x="453" y="120" width="13" height="690" rx="6" fill="url(#wood-hi)" opacity="0.7" />
 
-          <!-- ══════ Star-spangled arch: the reunion chamber ══════ -->
-          <path d="M104 322 L104 194 Q104 92 280 88 Q456 92 456 194 L456 322 Z"
-                fill="#2a1207" stroke="#210c05" stroke-width="3" />
+          <!-- ══════ Upper sky chamber (the Princess's world) ══════ -->
+          <path d="M72 318 L72 174 Q72 52 260 48 Q448 52 448 174 L448 318 Z"
+                fill="#26100a" stroke="#200b05" stroke-width="3" />
           <g clip-path="url(#arch-clip)">
-            <!-- Night sky -->
-            <rect x="104" y="80" width="352" height="250" fill="url(#night-sky)" />
-            <g id="starfield"></g>            <!-- populated by JS -->
-            <!-- Golden sunburst + sun-face disc behind the pair -->
-            <g id="sunburst"></g>            <!-- populated by JS -->
+            <rect x="84" y="48" width="352" height="264" fill="url(#night-sky)" />
+            <g id="starfield"></g>              <!-- populated by JS -->
+            <g id="sunburst"></g>               <!-- populated by JS -->
             <g id="sun-disc-group">
-              <circle cx="280" cy="182" r="44" fill="url(#sun-disc)" stroke="#7a5216" stroke-width="1.5" />
-              <path d="M262 176 q6 5 12 0" fill="none" stroke="#7a5216" stroke-width="2" stroke-linecap="round" />
-              <path d="M286 176 q6 5 12 0" fill="none" stroke="#7a5216" stroke-width="2" stroke-linecap="round" />
-              <path d="M268 196 q12 8 24 0" fill="none" stroke="#7a5216" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="260" cy="128" r="50" fill="url(#sun-disc)" stroke="#7a5216" stroke-width="1.5" />
+              <path d="M240 120 q7 6 14 0" fill="none" stroke="#7a5216" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M266 120 q7 6 14 0" fill="none" stroke="#7a5216" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M246 146 q14 9 28 0" fill="none" stroke="#7a5216" stroke-width="2.6" stroke-linecap="round" />
             </g>
-            <!-- Faint background gears that keep turning -->
-            <g id="gears-back" opacity="0.28">
-              <use href="#gear-shape" x="150" y="150" transform="scale(0.8)" transform-origin="150 150" />
-              <use href="#gear-shape" x="410" y="168" transform="scale(0.7)" transform-origin="410 168" />
-            </g>
-            <!-- Interior warm glow that swells when the doors open -->
-            <ellipse id="interior-glow" cx="280" cy="288" rx="170" ry="90" fill="url(#warm-glow)" opacity="0" />
-
-            <!-- Chasm + platforms at stage level -->
-            <path id="chasm-shadow" d="M250 300 L310 300 L302 322 L258 322 Z" fill="#0c1330" />
-            <rect x="104" y="298" width="150" height="12" rx="3" fill="#3a1c0e" />
-            <rect x="306" y="298" width="150" height="12" rx="3" fill="#3a1c0e" />
-
-            <!-- Warm light spilling from each doorway -->
-            <polygon id="glow-left" points="175,196 175,306 254,286 254,214" fill="url(#warm-glow)" opacity="0" />
-            <polygon id="glow-right" points="385,196 385,306 306,286 306,214" fill="url(#warm-glow)" opacity="0" />
-
-            <!-- The wooden bridge (grows from the centre) -->
-            <g id="bridge">
-              <g id="bridge-planks">
-                <rect x="250" y="296" width="60" height="9" rx="2.5" fill="#8a5a30" stroke="#3a2410" stroke-width="1.2" />
-                <rect x="255" y="294" width="6" height="13" fill="#3a2410" opacity="0.5" />
-                <rect x="268" y="294" width="6" height="13" fill="#3a2410" opacity="0.5" />
-                <rect x="281" y="294" width="6" height="13" fill="#3a2410" opacity="0.5" />
-                <rect x="294" y="294" width="6" height="13" fill="#3a2410" opacity="0.5" />
-                <path d="M250 294 q30 -10 60 0" fill="none" stroke="#c9a15a" stroke-width="1.6" />
-              </g>
-            </g>
-
-            <!-- Characters injected by JS -->
-            <g id="char-left-slot"></g>
-            <g id="char-right-slot"></g>
-
-            <!-- Particle layer (hearts, stars, petals) -->
-            <g id="particles" aria-hidden="true"></g>
-
-            <!-- Ornate mahogany doors (hinged at the outer edge) -->
-            <g id="door-left">
-              <rect x="175" y="192" width="79" height="118" rx="6" fill="url(#wood-panel)" stroke="#210c05" stroke-width="3" />
-              <rect x="185" y="204" width="59" height="94" rx="5" fill="none" stroke="#8a5a30" stroke-width="1.6" opacity="0.6" />
-              <path d="M214 202 q0 20 0 40" stroke="#8a5a30" stroke-width="1" opacity="0.4" />
-              <circle cx="246" cy="252" r="3.4" fill="url(#brass)" />
-            </g>
-            <g id="door-right">
-              <rect x="306" y="192" width="79" height="118" rx="6" fill="url(#wood-panel)" stroke="#210c05" stroke-width="3" />
-              <rect x="316" y="204" width="59" height="94" rx="5" fill="none" stroke="#8a5a30" stroke-width="1.6" opacity="0.6" />
-              <path d="M346 202 q0 20 0 40" stroke="#8a5a30" stroke-width="1" opacity="0.4" />
-              <circle cx="314" cy="252" r="3.4" fill="url(#brass)" />
-            </g>
+            <!-- Warm light that swells when the Princess descends -->
+            <ellipse id="sky-glow" cx="260" cy="200" rx="150" ry="120" fill="url(#warm-glow)" opacity="0" />
+            <!-- The Princess (injected by JS) -->
+            <g id="fairy-slot"></g>
+            <!-- Sky particles (petals, stars) -->
+            <g id="particles-sky" aria-hidden="true"></g>
           </g>
-          <!-- Arched brass frame + glass reflection over the chamber -->
-          <path d="M104 322 L104 194 Q104 92 280 88 Q456 92 456 194 L456 322 Z"
-                fill="none" stroke="url(#brass)" stroke-width="7" />
-          <path d="M128 150 Q210 108 300 112 Q210 128 150 210 Z" fill="url(#glass-sheen)" opacity="0.8" clip-path="url(#arch-clip)" />
+          <!-- Arched brass frame + glass reflection -->
+          <path d="M72 318 L72 174 Q72 52 260 48 Q448 52 448 174 L448 318 Z" fill="none" stroke="url(#brass)" stroke-width="7" />
+          <path d="M100 128 Q190 84 286 90 Q190 108 128 200 Z" fill="url(#glass-sheen)" opacity="0.8" clip-path="url(#arch-clip)" />
 
           <!-- ══════ Clock dial ══════ -->
           <g id="clock-face-group">
-            <rect x="168" y="372" width="224" height="224" rx="16" fill="url(#wood-panel)" stroke="#210c05" stroke-width="4" />
-            <rect x="182" y="386" width="196" height="196" rx="10" fill="none" stroke="#8a5a30" stroke-width="1.5" opacity="0.5" />
-            <circle cx="280" cy="484" r="98" fill="#2a1a0c" />
-            <circle cx="280" cy="484" r="92" fill="url(#dial-face)" stroke="url(#brass)" stroke-width="7" />
-            <!-- Roman numerals ring (populated by JS) -->
+            <rect x="156" y="356" width="208" height="208" rx="16" fill="url(#wood-panel)" stroke="#200b05" stroke-width="4" />
+            <rect x="170" y="370" width="180" height="180" rx="10" fill="none" stroke="#8a5a30" stroke-width="1.5" opacity="0.5" />
+            <circle cx="260" cy="460" r="96" fill="#2a1a0c" />
+            <!-- Faint gears behind the dial, seen through cut-outs -->
+            <g id="gears-back" opacity="0.32" clip-path="url(#dial-clip)">
+              <use href="#gear-shape" x="210" y="430" transform="scale(0.7)" transform-origin="210 430" />
+              <use href="#gear-shape" x="312" y="452" transform="scale(0.6)" transform-origin="312 452" />
+            </g>
+            <clipPath id="dial-clip"><circle cx="260" cy="460" r="90" /></clipPath>
+            <circle cx="260" cy="460" r="92" fill="url(#dial-face)" stroke="url(#brass)" stroke-width="7" fill-opacity="0.96" />
             <g id="roman" fill="#4a3316" font-family="Georgia, 'Times New Roman', serif" font-size="15" text-anchor="middle"></g>
-            <!-- Moon-phase disc (nod to the film) -->
-            <circle cx="243" cy="520" r="9" fill="#1c1206" />
-            <circle cx="240" cy="517" r="6" fill="#e9d9b0" opacity="0.85" />
-            <!-- Hands (rotated by JS around the dial centre) -->
-            <g id="hand-hour"><rect x="276" y="426" width="8" height="58" rx="4" fill="#2c1c0c" /></g>
-            <g id="hand-minute"><rect x="277.5" y="402" width="5" height="82" rx="2.5" fill="#2c1c0c" /></g>
-            <g id="hand-second"><rect x="279" y="398" width="2" height="86" fill="#b5482f" /></g>
-            <circle cx="280" cy="484" r="8" fill="url(#brass)" stroke="#7a5a1a" stroke-width="1" />
-            <!-- Little knight standing at the centre -->
-            <path d="M280 476 l3 5 -3 3 -3 -3 Z" fill="#2c1c0c" />
+            <!-- Moon-phase disc -->
+            <circle cx="226" cy="494" r="9" fill="#1c1206" />
+            <circle cx="223" cy="491" r="6" fill="#e9d9b0" opacity="0.85" />
+            <!-- Hands -->
+            <g id="hand-hour"><rect x="256" y="404" width="8" height="56" rx="4" fill="#2c1c0c" /></g>
+            <g id="hand-minute"><rect x="257.5" y="382" width="5" height="78" rx="2.5" fill="#2c1c0c" /></g>
+            <g id="hand-second"><rect x="259" y="378" width="2" height="82" fill="#b5482f" /></g>
+            <circle cx="260" cy="460" r="8" fill="url(#brass)" stroke="#7a5a1a" stroke-width="1" />
+            <!-- The little knight standing at the centre -->
+            <g id="knight" style="transform-origin:260px 452px">
+              <path d="M260 446 l4 8 -1 6 -3 3 -3 -3 -1 -6 Z" fill="#2c1c0c" />
+              <circle cx="260" cy="444" r="3" fill="#2c1c0c" />
+              <rect x="259" y="438" width="2" height="6" fill="#8a5a30" />
+            </g>
           </g>
 
-          <!-- ══════ Base: porthole + pendulum ══════ -->
-          <g id="pendulum">
-            <line x1="280" y1="602" x2="280" y2="720" stroke="#c9a15a" stroke-width="4" />
-            <circle cx="280" cy="726" r="22" fill="url(#brass)" stroke="#7a5a1a" stroke-width="2" />
-            <path d="M280 712 l4 8 -4 6 -4 -6 Z" fill="#fff3d0" opacity="0.5" />
+          <!-- ══════ The round window (the King's world, below) ══════ -->
+          <circle cx="260" cy="636" r="52" fill="#0c1330" stroke="url(#brass)" stroke-width="6" />
+          <g clip-path="url(#king-clip)">
+            <rect x="208" y="584" width="104" height="104" fill="url(#night-sky)" />
+            <ellipse id="king-glow" cx="260" cy="660" rx="60" ry="46" fill="url(#warm-glow)" opacity="0" />
+            <!-- The King (injected by JS) -->
+            <g id="king-slot"></g>
           </g>
-          <!-- Decorative porthole roundels flanking the pendulum -->
-          <circle cx="150" cy="690" r="26" fill="#2a1207" stroke="url(#brass)" stroke-width="4" />
-          <path d="M150 678 l3 6 6 0 -5 4 2 7 -6 -4 -6 4 2 -7 -5 -4 6 0 Z" fill="#c8912f" opacity="0.8" />
-          <circle cx="410" cy="690" r="26" fill="#2a1207" stroke="url(#brass)" stroke-width="4" />
-          <path d="M410 678 l3 6 6 0 -5 4 2 7 -6 -4 -6 4 2 -7 -5 -4 6 0 Z" fill="#c8912f" opacity="0.8" />
-          <rect x="56" y="770" width="448" height="12" rx="6" fill="#33130a" />
+          <!-- Inner brass bezel highlight -->
+          <circle cx="260" cy="636" r="45" fill="none" stroke="#f4d98a" stroke-width="1" opacity="0.5" />
+
+          <!-- Pendulum behind the base -->
+          <g id="pendulum">
+            <line x1="260" y1="700" x2="260" y2="774" stroke="#c9a15a" stroke-width="4" />
+            <circle cx="260" cy="780" r="20" fill="url(#brass)" stroke="#7a5a1a" stroke-width="2" />
+            <path d="M260 767 l4 8 -4 5 -4 -5 Z" fill="#fff3d0" opacity="0.5" />
+          </g>
+          <rect x="40" y="792" width="440" height="12" rx="6" fill="#33130a" />
         </g>
       </svg>
     </section>
