@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="時間になると、離れ離れの二人が会える。木製のからくり時計タイマー。" />
+  <meta name="theme-color" content="#2a1c12" />
+  <title>Clockwork Reunion Timer</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/images/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/images/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+  <!-- GSAP is vendored locally so the app works fully offline. -->
+  <script src="./assets/vendor/gsap.min.js" defer></script>
+  <script type="module" src="./script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#controls">操作パネルへスキップ</a>
+
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">Clockwork Reunion Timer</h1>
+      <p class="app__tagline">時間になると、離れ離れの二人が会える。</p>
+    </header>
+
+    <!-- ── The clock tower ─────────────────────────────────────────── -->
+    <section class="stage" id="stage-root" aria-label="からくり時計">
+      <div class="stage__vignette" aria-hidden="true"></div>
+      <svg class="clock" viewBox="0 0 600 640" role="img"
+           aria-labelledby="clock-title clock-desc" preserveAspectRatio="xMidYMid meet">
+        <title id="clock-title">木製のからくり時計</title>
+        <desc id="clock-desc">時計塔の中に左右の扉、歯車、橋、二人のキャラクターがいます。</desc>
+
+        <defs>
+          <!-- Warm wood grain -->
+          <linearGradient id="wood-case" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a4b28" />
+            <stop offset="0.5" stop-color="#5e3719" />
+            <stop offset="1" stop-color="#432610" />
+          </linearGradient>
+          <linearGradient id="wood-panel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5a3418" />
+            <stop offset="1" stop-color="#3a2010" />
+          </linearGradient>
+          <radialGradient id="face-glass" cx="0.4" cy="0.35" r="0.8">
+            <stop offset="0" stop-color="#fff8ec" />
+            <stop offset="0.7" stop-color="#f3e2c2" />
+            <stop offset="1" stop-color="#d8bd90" />
+          </radialGradient>
+          <radialGradient id="warm-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffd98a" stop-opacity="0.95" />
+            <stop offset="0.6" stop-color="#f4a94f" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#f4a94f" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="brass" cx="0.35" cy="0.3" r="0.8">
+            <stop offset="0" stop-color="#ffe9a8" />
+            <stop offset="0.5" stop-color="#d9a53a" />
+            <stop offset="1" stop-color="#9a6f1f" />
+          </radialGradient>
+          <linearGradient id="glass-sheen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.5" />
+            <stop offset="0.4" stop-color="#ffffff" stop-opacity="0.05" />
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1c0e05" flood-opacity="0.45" />
+          </filter>
+          <!-- Reusable brass gear -->
+          <g id="gear-shape">
+            <circle r="30" fill="url(#brass)" stroke="#7a5a1a" stroke-width="1.5" />
+            <circle r="9" fill="#3a2a0e" />
+            <g fill="url(#brass)" stroke="#7a5a1a" stroke-width="1">
+              <rect x="-4" y="-38" width="8" height="12" rx="2" />
+              <rect x="-4" y="26" width="8" height="12" rx="2" />
+              <rect x="-38" y="-4" width="12" height="8" rx="2" />
+              <rect x="26" y="-4" width="12" height="8" rx="2" />
+              <rect x="-4" y="-38" width="8" height="12" rx="2" transform="rotate(45)" />
+              <rect x="-4" y="26" width="8" height="12" rx="2" transform="rotate(45)" />
+              <rect x="-38" y="-4" width="12" height="8" rx="2" transform="rotate(45)" />
+              <rect x="26" y="-4" width="12" height="8" rx="2" transform="rotate(45)" />
+            </g>
+          </g>
+        </defs>
+
+        <!-- Whole assembly wobbles slightly like a wooden toy -->
+        <g id="clock-whole" filter="url(#soft-shadow)">
+
+          <!-- Wooden case -->
+          <rect x="60" y="30" width="480" height="560" rx="60" fill="url(#wood-case)" stroke="#2c1808" stroke-width="6" />
+          <rect x="82" y="52" width="436" height="516" rx="46" fill="none" stroke="#8a5a30" stroke-width="2" opacity="0.6" />
+          <!-- Gabled roof -->
+          <path d="M300 8 L556 96 L44 96 Z" fill="url(#wood-panel)" stroke="#2c1808" stroke-width="6" stroke-linejoin="round" />
+          <circle cx="300" cy="70" r="9" fill="url(#brass)" stroke="#7a5a1a" stroke-width="1.5" />
+
+          <!-- ── Upper: clock face with gears behind glass ── -->
+          <g id="clock-face-group">
+            <circle cx="300" cy="210" r="150" fill="#2c1a0c" />
+            <!-- Gears visible behind the face -->
+            <g id="gears-back">
+              <use href="#gear-shape" x="232" y="180" opacity="0.5" />
+              <use href="#gear-shape" x="366" y="196" opacity="0.5" transform="scale(0.8)" transform-origin="366 196" />
+              <use href="#gear-shape" x="300" y="266" opacity="0.42" transform="scale(1.1)" transform-origin="300 266" />
+            </g>
+            <circle cx="300" cy="210" r="132" fill="url(#face-glass)" stroke="url(#brass)" stroke-width="10" />
+            <!-- Hour ticks + roman numerals -->
+            <g id="ticks" fill="#5a4020" font-family="Georgia, serif" font-size="18" text-anchor="middle">
+              <text x="300" y="112">XII</text>
+              <text x="392" y="216">III</text>
+              <text x="300" y="318">VI</text>
+              <text x="212" y="216">IX</text>
+            </g>
+            <!-- Hands (rotated by JS) -->
+            <g id="hand-hour"><rect x="296" y="140" width="8" height="76" rx="4" fill="#3a2a12" /></g>
+            <g id="hand-minute"><rect x="297.5" y="108" width="5" height="108" rx="2.5" fill="#3a2a12" /></g>
+            <g id="hand-second"><rect x="299" y="100" width="2" height="120" fill="#b5482f" /></g>
+            <circle cx="300" cy="210" r="7" fill="url(#brass)" stroke="#7a5a1a" stroke-width="1" />
+            <!-- Glass sheen -->
+            <path d="M190 130 A132 132 0 0 1 360 110 A160 160 0 0 0 190 230 Z" fill="url(#glass-sheen)" opacity="0.8" />
+          </g>
+
+          <!-- ── Middle: the stage where the two meet ── -->
+          <g id="stage-scene">
+            <!-- Interior back wall + warm glow -->
+            <rect x="110" y="372" width="380" height="150" rx="14" fill="#241408" />
+            <ellipse id="interior-glow" cx="300" cy="452" rx="180" ry="86" fill="url(#warm-glow)" opacity="0" />
+
+            <!-- The central chasm the bridge will span -->
+            <path id="chasm-shadow" d="M250 452 L350 452 L338 520 L262 520 Z" fill="#160c04" />
+            <!-- Side platforms -->
+            <rect x="110" y="450" width="150" height="16" rx="4" fill="#6b421f" />
+            <rect x="340" y="450" width="150" height="16" rx="4" fill="#6b421f" />
+
+            <!-- Warm light spilling from each doorway -->
+            <polygon id="glow-left" points="150,388 150,508 250,470 250,410" fill="url(#warm-glow)" opacity="0" />
+            <polygon id="glow-right" points="450,388 450,508 350,470 350,410" fill="url(#warm-glow)" opacity="0" />
+
+            <!-- The bridge (grows from the centre) -->
+            <g id="bridge">
+              <g id="bridge-planks">
+                <rect x="250" y="448" width="100" height="12" rx="3" fill="#8a5a30" stroke="#3a2410" stroke-width="1.5" />
+                <rect x="256" y="446" width="8" height="16" fill="#3a2410" opacity="0.5" />
+                <rect x="272" y="446" width="8" height="16" fill="#3a2410" opacity="0.5" />
+                <rect x="288" y="446" width="8" height="16" fill="#3a2410" opacity="0.5" />
+                <rect x="304" y="446" width="8" height="16" fill="#3a2410" opacity="0.5" />
+                <rect x="320" y="446" width="8" height="16" fill="#3a2410" opacity="0.5" />
+                <rect x="336" y="446" width="8" height="16" fill="#3a2410" opacity="0.5" />
+                <!-- Rope rails -->
+                <path d="M250 446 q50 -14 100 0" fill="none" stroke="#c9a15a" stroke-width="2" />
+              </g>
+            </g>
+
+            <!-- Characters injected by JS into these slots -->
+            <g id="char-left-slot"></g>
+            <g id="char-right-slot"></g>
+
+            <!-- Particle layer (hearts, stars, petals) -->
+            <g id="particles" aria-hidden="true"></g>
+
+            <!-- Wooden doors (hinge at outer edge) -->
+            <g id="door-left">
+              <rect x="150" y="384" width="100" height="128" rx="8" fill="url(#wood-panel)" stroke="#2c1808" stroke-width="4" />
+              <rect x="164" y="398" width="72" height="100" rx="6" fill="none" stroke="#8a5a30" stroke-width="2" opacity="0.6" />
+              <circle cx="238" cy="448" r="4" fill="url(#brass)" />
+            </g>
+            <g id="door-right">
+              <rect x="350" y="384" width="100" height="128" rx="8" fill="url(#wood-panel)" stroke="#2c1808" stroke-width="4" />
+              <rect x="364" y="398" width="72" height="100" rx="6" fill="none" stroke="#8a5a30" stroke-width="2" opacity="0.6" />
+              <circle cx="362" cy="448" r="4" fill="url(#brass)" />
+            </g>
+            <!-- Door arch frame -->
+            <path d="M150 384 h300" stroke="#8a5a30" stroke-width="4" fill="none" />
+          </g>
+
+          <!-- ── Lower: pendulum ── -->
+          <g id="pendulum">
+            <line x1="300" y1="528" x2="300" y2="600" stroke="#c9a15a" stroke-width="4" />
+            <circle cx="300" cy="606" r="20" fill="url(#brass)" stroke="#7a5a1a" stroke-width="2" />
+            <circle cx="294" cy="600" r="6" fill="#fff3d0" opacity="0.6" />
+          </g>
+          <rect x="60" y="524" width="480" height="10" rx="5" fill="#3a2010" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- ── Controls ─────────────────────────────────────────────────── -->
+    <section class="controls" id="controls" aria-label="タイマー操作">
+      <div class="display" aria-hidden="true">
+        <span id="time-display" class="display__time">05:00</span>
+      </div>
+
+      <div class="presets" role="group" aria-label="プリセット時間">
+        <button type="button" class="chip" data-preset="60">1分</button>
+        <button type="button" class="chip" data-preset="180">3分</button>
+        <button type="button" class="chip" data-preset="300">5分</button>
+        <button type="button" class="chip" data-preset="600">10分</button>
+      </div>
+
+      <div class="timeset">
+        <label class="timeset__field">
+          <span>分</span>
+          <input id="minutes-input" type="number" inputmode="numeric" min="0" max="99" value="5" aria-label="分" />
+        </label>
+        <span class="timeset__colon" aria-hidden="true">:</span>
+        <label class="timeset__field">
+          <span>秒</span>
+          <input id="seconds-input" type="number" inputmode="numeric" min="0" max="59" value="0" aria-label="秒" />
+        </label>
+      </div>
+
+      <div class="buttons">
+        <button type="button" id="btn-start" class="btn btn--primary">START</button>
+        <button type="button" id="btn-stop" class="btn btn--stop" disabled>STOP</button>
+        <button type="button" id="btn-reset" class="btn btn--ghost" disabled>RESET</button>
+      </div>
+
+      <div class="toggles">
+        <button type="button" id="btn-sound" class="toggle" aria-pressed="true" data-on="true">
+          <span class="toggle__icon" aria-hidden="true">♪</span>
+          <span class="label">サウンド ON</span>
+        </button>
+        <button type="button" id="btn-theme" class="toggle" aria-pressed="false" aria-label="ダークモード切り替え">
+          <span class="toggle__icon" aria-hidden="true">◐</span>
+          <span class="label">テーマ</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Screen-reader live region for status announcements -->
+  <p id="sr-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>
